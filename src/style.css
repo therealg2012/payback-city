@@ -1,3 +1,20 @@
-:root { --ink: #070a11; --orange: #ff7a2f; --gold: #ffd056; --display: 'Bebas Neue', Impact, sans-serif; --ui: 'Rajdhani', sans-serif; }
+:root { --ink: #070a11; --panel: rgba(9, 13, 22, 0.78); --line: rgba(255, 255, 255, 0.12); --text: #f5f2ea; --muted: #aab2c2; --orange: #ff7a2f; --pink: #ff3d81; --cyan: #39e6ff; --gold: #ffd056; --red: #ff4d5e; --green: #6df0a2; --display: 'Bebas Neue', Impact, 'Arial Narrow', sans-serif; --ui: 'Rajdhani', 'Segoe UI', sans-serif; }
+
 * { box-sizing: border-box; }
-html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #05070c; color: #f5f2ea; font-family: var(--ui); }
+html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #05070c; color: var(--text); font-family: var(--ui); font-weight: 600; -webkit-font-smoothing: antialiased; user-select: none; }
+body { overscroll-behavior: none; }
+button { font: inherit; }
+.hidden { display: none !important; }
+#app { position: fixed; inset: 0; overflow: hidden; }
+#game-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; outline: none; background: #0a1020; }
+#cinema-bars { display: none; }
+#vignette { position: absolute; inset: 0; z-index: 5; pointer-events: none; background: radial-gradient(ellipse at center, transparent 52%, rgba(3, 5, 10, 0.5) 100%); }
+#damage-vignette { position: absolute; inset: 0; z-index: 15; pointer-events: none; box-shadow: inset 0 0 200px 40px rgba(255, 20, 45, 0); transition: box-shadow 0.32s ease; }
+#damage-vignette.hurt { box-shadow: inset 0 0 210px 60px rgba(255, 20, 45, 0.78); transition: box-shadow 0.04s ease; }
+#fade-overlay { position: absolute; inset: 0; z-index: 65; pointer-events: none; background: #02040a; opacity: 0; transition: opacity 0.5s ease; }
+#fade-overlay.show { opacity: 1; transition: opacity 0.12s ease; }
+#boot { position: absolute; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: radial-gradient(circle at 50% 40%, #141d2e, #05070c 70%); }
+.boot-mark { font-family: var(--display); font-size: clamp(48px, 6vw, 84px); letter-spacing: 0.06em; color: #fff; line-height: 1; }
+.boot-mark::after { content: ''; display: block; height: 4px; margin-top: 4px; background: linear-gradient(90deg, var(--orange), var(--pink), var(--cyan)); border-radius: 2px; }
+.boot-text { font-size: 12px; font-weight: 700; letter-spacing: 0.3em; color: var(--muted); animation: softPulse 1.5s ease-in-out infinite; }
+@keyframes softPulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
