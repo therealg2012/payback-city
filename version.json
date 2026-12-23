@@ -1,9 +1,9 @@
 {
   "version": "1.0.1",
   "url": "https://github.com/therealg2012/payback-city/releases/tag/v1.0.1",
-  "notes": "Performance and packaging fixes.",
+  "notes": "Performance and package fixes.",
   "downloads": {
-    "pc_installer": "https://github.com/therealg2012/payback-city/releases/download/v1.0.1/Payback-City-Setup-1.0.0.exe",
+    "pc_installer": "https://github.com/therealg2012/payback-city/releases/download/v1.0.1/Payback%20City%20Setup%201.0.0.exe",
     "pc_portable": "https://github.com/therealg2012/payback-city/releases/download/v1.0.1/Payback-City-Portable.exe",
     "android": "https://github.com/therealg2012/payback-city/releases/download/v1.0.1/Payback-City.apk"
   }
