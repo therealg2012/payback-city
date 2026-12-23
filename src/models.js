@@ -2,25 +2,25 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 export const MODEL_REGISTRY = {
-  'car/sedan': 'models/cars/sedan.glb',
+  // Cars (Quaternius realistic)
+  'car/sedan': 'models/cars/normal-car-1.glb',
   'car/suv': 'models/cars/suv.glb',
   'car/taxi': 'models/cars/taxi.glb',
   'car/police': 'models/cars/police.glb',
-  'car/sports': 'models/cars/hatchback-sports.glb',
-  'car/delivery': 'models/cars/delivery.glb',
-  'car/ambulance': 'models/cars/ambulance.glb',
-  'boat/speed': 'models/boats/boat-speed-a.glb',
-  'boat/sail': 'models/boats/boat-sail-a.glb',
-  'boat/tug': 'models/boats/boat-tug-a.glb',
-  'char/male': 'models/characters/male-a.glb',
-  'char/female': 'models/characters/female-a.glb',
-  'building/a': 'models/buildings/building-type-a.glb',
-  'building/b': 'models/buildings/building-type-b.glb',
-  'building/c': 'models/buildings/building-type-c.glb',
-  'building/d': 'models/buildings/building-type-d.glb',
-  'building/e': 'models/buildings/building-type-e.glb',
-  'tree/large': 'models/trees/tree-large.glb',
-  'tree/small': 'models/trees/tree-small.glb',
+  'car/sports': 'models/cars/sports-car.glb',
+  // Boats
+  'boat/speed': 'models/boats/boat.glb',
+  'boat/sail': 'models/boats/boat-sail.glb',
+  'boat/cruiser': 'models/boats/cruise-ship.glb',
+  // Characters
+  'char/male': 'models/characters/male.glb',
+  'char/female': 'models/characters/female.glb',
+  // Buildings
+  'building/a': 'models/buildings/building-1.glb',
+  'building/b': 'models/buildings/building-2.glb',
+  'building/c': 'models/buildings/building-3.glb',
+  'building/d': 'models/buildings/house-1.glb',
+  'building/e': 'models/buildings/house-2.glb',
 };
 
 const cache = new Map();
@@ -64,8 +64,4 @@ export function getModel(name) {
   const scene = cache.get(name);
   if (!scene) return null;
   return scene.clone(true);
-}
-
-export function hasModel(name) {
-  return cache.get(name) != null;
 }
