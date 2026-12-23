@@ -1,29 +1,3 @@
-:root {
-  --ink: #070a11;
-  --panel: rgba(9, 13, 22, 0.78);
-  --line: rgba(255, 255, 255, 0.12);
-  --text: #f5f2ea;
-  --muted: #aab2c2;
-  --orange: #ff7a2f;
-  --pink: #ff3d81;
-  --cyan: #39e6ff;
-  --gold: #ffd056;
-  --red: #ff4d5e;
-  --green: #6df0a2;
-  --display: 'Bebas Neue', Impact, 'Arial Narrow', sans-serif;
-  --ui: 'Rajdhani', 'Segoe UI', sans-serif;
-}
-
+:root { --ink: #070a11; --orange: #ff7a2f; --gold: #ffd056; --display: 'Bebas Neue', Impact, sans-serif; --ui: 'Rajdhani', sans-serif; }
 * { box-sizing: border-box; }
-
-html, body {
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  background: #05070c;
-  color: var(--text);
-  font-family: var(--ui);
-  font-weight: 600;
-}
+html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #05070c; color: #f5f2ea; font-family: var(--ui); }
