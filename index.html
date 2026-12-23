@@ -9,7 +9,231 @@
   <body>
     <div id="app">
       <canvas id="game-canvas" aria-label="Payback City game view"></canvas>
+      <div id="cinema-bars" aria-hidden="true"><i></i><i></i></div>
+      <div id="vignette" aria-hidden="true"></div>
+      <div id="damage-vignette" aria-hidden="true"></div>
+      <div id="fade-overlay" aria-hidden="true"></div>
+
+      <div id="hud" class="hidden" aria-live="off">
+        <section class="mission-panel panel">
+          <div class="panel-kicker">
+            <span id="job-index">JOB 01 / 04</span>
+            <span id="job-tag">ARANSHIRE</span>
+          </div>
+          <h2 id="mission-title">FIRST SCORE</h2>
+          <p id="mission-objective">Steal the orange Vortex GT.</p>
+          <div class="distance-row">
+            <span class="marker-icon" aria-hidden="true"></span>
+            <span id="mission-distance">-- M</span>
+            <span class="sep">/</span>
+            <span id="mission-extra">PARKING LOT</span>
+          </div>
+        </section>
+
+        <section class="top-right">
+          <div class="money-panel panel">
+            <span class="cash-label">CASH</span>
+            <span id="money">$0</span>
+          </div>
+          <div id="wanted-stars" class="wanted-row" aria-label="Wanted level">
+            <span class="star">★</span>
+            <span class="star">★</span>
+            <span class="star">★</span>
+            <span class="star">★</span>
+            <span class="star">★</span>
+          </div>
+          <div id="wanted-label" class="wanted-label">NO HEAT</div>
+        </section>
+
+        <div id="notifications" aria-live="polite"></div>
+
+        <div id="crosshair" aria-hidden="true">
+          <i class="ch-dot"></i>
+          <i class="ch-line ch-top"></i>
+          <i class="ch-line ch-right"></i>
+          <i class="ch-line ch-bottom"></i>
+          <i class="ch-line ch-left"></i>
+        </div>
+
+        <section class="vitals-panel panel">
+          <div class="vital-block">
+            <div class="vital-head"><span>HEALTH</span><b id="health-value">100</b></div>
+            <div class="meter"><i id="health-fill"></i></div>
+          </div>
+          <div class="vital-block vehicle-block hidden" id="vehicle-vitals">
+            <div class="vital-head"><span>RIDE</span><b id="vehicle-value">100</b></div>
+            <div class="meter amber"><i id="vehicle-fill"></i></div>
+          </div>
+          <div class="weapon-block">
+            <span class="weapon-name">PISTOL</span>
+            <span id="ammo">12 / ∞</span>
+          </div>
+        </section>
+
+        <section class="map-panel">
+          <div class="map-meta">
+            <span id="map-district">DOWNTOWN</span>
+            <span class="sep">•</span>
+            <span id="map-time">16:40</span>
+            <span class="sep">•</span>
+            <span id="map-weather">CLEAR</span>
+          </div>
+          <div class="minimap-frame">
+            <canvas id="minimap" width="440" height="440"></canvas>
+            <span class="minimap-north">N</span>
+          </div>
+        </section>
+
+        <section id="speedo" class="speedo hidden">
+          <div class="speed-main">
+            <span id="speed-value">0</span>
+            <div class="speed-meta">
+              <small>KM/H</small>
+              <span id="car-name">VORTEX GT</span>
+            </div>
+          </div>
+          <div class="speed-track"><i id="speed-fill"></i></div>
+        </section>
+
+        <div id="prompt" class="prompt hidden">
+          <kbd>E</kbd>
+          <span id="prompt-text">Enter vehicle</span>
+        </div>
+
+        <div id="hint-bar" class="hint-bar">WASD move &nbsp;·&nbsp; MOUSE look &nbsp;·&nbsp; E car / boat &nbsp;·&nbsp; CLICK shoot &nbsp;·&nbsp; SHIFT sprint &nbsp;·&nbsp; ESC pause</div>
+      </div>
+
+      <div id="start-screen">
+        <div class="menu-shade" aria-hidden="true"></div>
+        <header class="menu-top">
+          <div class="menu-brand"><i></i>VEYRA ISLES</div>
+          <div class="menu-version">OPEN WORLD &nbsp;·&nbsp; 1.0</div>
+        </header>
+
+        <div class="menu-main">
+          <div class="menu-block">
+            <div class="menu-eyebrow">CRIME SANDBOX</div>
+            <h1 class="menu-logo" aria-label="Payback City">
+              <span class="logo-word">PAYBACK</span>
+              <span class="logo-tag">CITY</span>
+            </h1>
+            <p class="menu-tagline">Own the streets. Rule the islands.</p>
+
+            <nav class="menu-list" aria-label="Main menu">
+              <button id="btn-start" class="menu-item is-primary" type="button">
+                <span class="menu-item-index">01</span>
+                <span class="menu-item-label">PLAY</span>
+                <span class="menu-item-note">START HEIST</span>
+              </button>
+              <button id="btn-controls" class="menu-item" type="button">
+                <span class="menu-item-index">02</span>
+                <span class="menu-item-label">CONTROLS</span>
+                <span class="menu-item-note">KEYS</span>
+              </button>
+            </nav>
+
+            <div id="start-controls" class="controls-panel hidden">
+              <div><kbd>W A S D</kbd><span>Move / drive</span></div>
+              <div><kbd>MOUSE</kbd><span>Look around</span></div>
+              <div><kbd>SHIFT</kbd><span>Sprint on foot</span></div>
+              <div><kbd>SPACE</kbd><span>Jump / handbrake</span></div>
+              <div><kbd>E</kbd><span>Enter or exit vehicle</span></div>
+              <div><kbd>CLICK / F</kbd><span>Shoot</span></div>
+              <div><kbd>R</kbd><span>Reload</span></div>
+              <div><kbd>M</kbd><span>Mute audio</span></div>
+              <div><kbd>ESC</kbd><span>Pause</span></div>
+            </div>
+          </div>
+
+          <aside class="menu-side" aria-label="Game features">
+            <div class="menu-card">
+              <span class="menu-card-k">WORLD</span>
+              <b>7 ISLANDS</b>
+              <span>One open sea, seven bridges and two classes of boat.</span>
+            </div>
+            <div class="menu-card">
+              <span class="menu-card-k">LIVE</span>
+              <b>DAY / NIGHT</b>
+              <span>A full clock with sun, rain and neon nights.</span>
+            </div>
+            <div class="menu-card">
+              <span class="menu-card-k">JOBS</span>
+              <b>04 HEISTS</b>
+              <span>Run the crew's jobs from Aranshire to Old Town.</span>
+            </div>
+          </aside>
+        </div>
+
+        <footer class="menu-footer">
+          <span>KEYBOARD + MOUSE</span>
+          <div class="menu-strip">
+            <span>07 ISLANDS</span>
+            <span>07 BRIDGES</span>
+            <span>02 BOATS</span>
+            <span>04 JOBS</span>
+            <span>24H</span>
+          </div>
+          <span>HEADPHONES RECOMMENDED</span>
+        </footer>
+      </div>
+
+      <div id="pause-screen" class="overlay hidden">
+        <div class="pause-card panel-glass">
+          <div class="eyebrow">GAME PAUSED</div>
+          <h2>TAKE A BREATHER</h2>
+          <p>Resume to lock the mouse and jump back into the city.</p>
+          <div class="pause-controls">
+            <div><kbd>W A S D</kbd><span>Move / drive</span></div>
+            <div><kbd>MOUSE</kbd><span>Look around</span></div>
+            <div><kbd>E</kbd><span>Enter / exit vehicle</span></div>
+            <div><kbd>CLICK / F</kbd><span>Shoot</span></div>
+            <div><kbd>R</kbd><span>Reload</span></div>
+            <div><kbd>SPACE</kbd><span>Jump / handbrake</span></div>
+            <div><kbd>M</kbd><span>Mute audio</span></div>
+            <div><kbd>ESC</kbd><span>Pause</span></div>
+          </div>
+          <div class="overlay-actions">
+            <button id="btn-resume" class="btn btn-primary" type="button">RESUME</button>
+            <button id="btn-restart" class="btn btn-ghost" type="button">RESTART RUN</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="modal-screen" class="overlay overlay-dim hidden">
+        <div class="mission-card panel-glass">
+          <div class="eyebrow" id="modal-kicker">JOB COMPLETE</div>
+          <h2 id="modal-title">FIRST SCORE</h2>
+          <p id="modal-text">The Vortex is in the lock-up and the crew is happy.</p>
+          <div class="reward-row">
+            <span>PAYOUT</span>
+            <strong id="modal-reward">+$500</strong>
+          </div>
+          <div id="modal-stats" class="modal-stats"></div>
+          <div class="overlay-actions">
+            <button id="btn-next" class="btn btn-primary" type="button">NEXT JOB</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="wasted-screen" class="overlay wasted hidden">
+        <div class="wasted-inner">
+          <div class="wasted-kicker">YOU CAUGHT A BAD CASE</div>
+          <h2>WASTED</h2>
+          <p id="wasted-reason">The city always collects its debts.</p>
+          <span class="wasted-sub">PATCHING YOU UP AT THE SAFEHOUSE…</span>
+        </div>
+      </div>
+
+      <div id="boot">
+        <div class="boot-mark">PAYBACK CITY</div>
+        <div class="boot-text">BUILDING VEYRA ISLES…</div>
+      </div>
     </div>
+    <script>
+      window.__errors = [];
+      window.addEventListener('error', (e) => { window.__errors.push(e.message + ' @ ' + (e.filename||'') + ':' + (e.lineno||'')); });
+      window.addEventListener('unhandledrejection', (e) => { window.__errors.push('PROMISE: ' + (e.reason && e.reason.message ? e.reason.message : e.reason)); });
+    </script>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
