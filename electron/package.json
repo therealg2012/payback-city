@@ -1,0 +1,24 @@
+{
+  "name": "payback-city",
+  "version": "1.0.0",
+  "main": "main.js",
+  "description": "Payback City - Veyra Isles Open-World Sandbox",
+  "author": "Payback City",
+  "build": {
+    "appId": "com.paybackcity.app",
+    "productName": "Payback City",
+    "directories": {
+      "output": "../release"
+    },
+    "files": [
+      "main.js",
+      "dist/**/*"
+    ],
+    "win": {
+      "target": "nsis"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.8.2"
+  }
+}
