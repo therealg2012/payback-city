@@ -2,20 +2,20 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 export const MODEL_REGISTRY = {
-  // Cars (Quaternius realistic)
-  'car/sedan': 'models/cars/normal-car-1.glb',
+  // Cars (Mint high-quality)
+  'car/sedan': 'models/cars/sedan.glb',
   'car/suv': 'models/cars/suv.glb',
   'car/taxi': 'models/cars/taxi.glb',
   'car/police': 'models/cars/police.glb',
-  'car/sports': 'models/cars/sports-car.glb',
-  // Boats
+  'car/sports': 'models/cars/sports.glb',
+  // Boats (Quaternius)
   'boat/speed': 'models/boats/boat.glb',
   'boat/sail': 'models/boats/boat-sail.glb',
   'boat/cruiser': 'models/boats/cruise-ship.glb',
-  // Characters
+  // Characters (Quaternius, animated)
   'char/male': 'models/characters/male.glb',
   'char/female': 'models/characters/female.glb',
-  // Buildings
+  // Buildings (Mint high-quality)
   'building/a': 'models/buildings/building-1.glb',
   'building/b': 'models/buildings/building-2.glb',
   'building/c': 'models/buildings/building-3.glb',
